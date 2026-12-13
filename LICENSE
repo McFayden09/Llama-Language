@@ -29,8 +29,8 @@ Your Outputs belong entirely to you, and you may license, distribute, or sell th
 
 5. Runtime and Driver Files (runtime.a, driver.a, driver.ma)
 
-To function properly, the Compiler links or embeds certain runtime and driver files, specifically runtime.a and files located in the drivers directory (/drivers) into your compiled Outputs.
-These specific runtime and driver files are governed separately under the MIT License (located in LICENSE-RUNTIME.txt / the drivers/ directory). You are permitted to freely embed, compile, and distribute these runtime and driver files as part of your Outputs in both open-source and proprietary projects without restriction.
+To function properly, the Compiler links or embeds certain runtime and driver files, specifically runtime.a and files located in the drivers directory (drivers/) into your compiled Outputs.
+These specific runtime and driver files are governed separately under the MIT License (located in LICENSE-RUNTIME in the drivers/). You are permitted to freely embed, compile, and distribute these runtime and driver files as part of your Outputs in both open-source and proprietary projects without restriction.
 
 6. Disclaimer of Warranty & Limitation of Liability
 
