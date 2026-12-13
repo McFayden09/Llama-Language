@@ -1,0 +1,4 @@
+! Testing Script
+name: "user"
+greeting: "Hello " ++ name ++ "."
+@print(greeting)
