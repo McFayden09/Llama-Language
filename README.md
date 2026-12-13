@@ -57,9 +57,7 @@ Here is a demo program (Conway's Game of Life) created using this:
    ./hello
    ```
 
-If you add drivers, you will need to build them with `./compile_drivers.sh mydriver`.
-
-## Usage
+## How to use
 
 make sure your current directory is inside your project folder, with llama, drivers / runtime and libraries.
 
@@ -96,7 +94,7 @@ add_to(count, 5[Int])
 
 The full language can be found here: **[LANGUAGE.md](LANGUAGE.md)**. Sample programs are in **[examples/](examples/)**.
 
-## Package contents
+## Contents
 
 ```text
 llama                  the compiler
@@ -104,21 +102,8 @@ runtime.a              runtime support linked into every program (memory manager
 drivers/               @-call drivers: built archives (.a) and manifests (.ma). Build your own drivers with `./compile_drivers.sh mydriver`
 library/               ready-made Llama scripts you can use (`insert "library/..."`)
 examples/              example programs
-compile_drivers.sh     builds drivers
 LANGUAGE.md            language reference
-DRIVER_GUIDE.md        how to write your own drivers
 ```
-
-## Writing your own drivers
-
-Put a `.m` or `.c` file into `drivers/`, name your functions `rt_<name>`, run `./compile_drivers.sh <name>`, and call them from Llama as `@<name>(...)`.
-example:
-
-```objc
-void rt_system_beep(void) { NSBeep(); }
-```
-
-See **[DRIVER_GUIDE.md](DRIVER_GUIDE.md)** for parameter types and other rules.
 
 ## Licensing
 
