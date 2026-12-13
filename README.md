@@ -115,7 +115,7 @@ Put a `.m` or `.c` file into `drivers/`, name your functions `rt_<name>`, run `.
 example:
 
 ```objc
-void rt_system_beep(void) { NSBeep(); }     // -> @system_beep()
+void rt_system_beep(void) { NSBeep(); }
 ```
 
 See **[DRIVER_GUIDE.md](DRIVER_GUIDE.md)** for parameter types and other rules.
