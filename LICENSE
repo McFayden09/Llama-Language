@@ -1,4 +1,4 @@
-Llama Compiler - End User License Agreement (DRAFT)
+Llama Compiler - End User License Agreement
 
 Copyright (c) 2026 McFayden09.
 
@@ -13,12 +13,8 @@ components, which are listed in THIRD_PARTY_NOTICES.md.
    interest in the Compiler, including all intellectual property rights.
 
 2. GRANT OF LICENSE
-   You are granted a free, worldwide, non-exclusive, non-transferable license to:
-   (a) install and use the Compiler on any number of computers, for any
-       purpose, including commercial purposes;
-   (b) redistribute the Compiler, unmodified and in its complete original
-       package (including this license and THIRD_PARTY_NOTICES.md), free of
-       charge. [OPTIONAL - delete this clause if you do not want redistribution]
+   You are granted a free, worldwide, non-exclusive, non-transferable license to
+   install and use the Compiler on any number of computers, for any purpose, including commercial purposes.
 
 3. YOUR PROGRAMS
    Programs, source code, and other works that you create using the Compiler,
