@@ -115,6 +115,6 @@ Llama uses two licenses so that **everything you build with it is yours**:
 | Runtime, drivers, library, examples, docs | [zlib license](LICENSE-RUNTIME): use, modify and redistribute freely |
 | Programs you compile | They are **Yours!** No fee, attribution or restrictions from this project |
 
-The runtime and drivers are linked into your programs; their permissive license means you can sell or distribute those programs without any obligation to this project.
+The runtime and drivers are linked into your programs, their permissive license means you can sell or distribute those programs without any obligation to this project.
 
-The compiler executable contains components of GraalVM Community Edition and OpenJDK (GPLv2 with the Classpath Exception); see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+The compiler executable contains components of GraalVM Community Edition and OpenJDK (GPLv2 with the Classpath Exception). See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
