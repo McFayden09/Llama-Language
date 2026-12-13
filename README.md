@@ -21,7 +21,7 @@ while i < 3:
 ```
 
 Here is a demo program (Conway's Game of Life) created using this:
-![Game of Life](docs/game-of-life.gif)
+![Game of Life](examples/game-of-life.gif)
 
 ## Features
 
