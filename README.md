@@ -12,7 +12,7 @@ message: "Hello, " ++ name ++ "."
 @print(message)
 
 ! Prints "counting..." three times.
-! Note that `@print` takes in a string (byte buffer) in ASCII, so you cannot simply pass any variable type into it (it will display that values equivalent in ASCII). 
+! Note that @print takes in a string / byte buffer in ASCII.
 ! To print a value, insert "library/utils.lla" and use its `int_to_str` function.
 i: 0
 while i < 3:
@@ -22,7 +22,9 @@ while i < 3:
 
 Here is a demo program (Conway's Game of Life) created using this:
 
+
 ![Game of Life](examples/game-of-life.gif)
+
 
 ## Features
 
@@ -50,7 +52,7 @@ Here is a demo program (Conway's Game of Life) created using this:
    xattr -d com.apple.quarantine llama
    ```
 
-4. Check it works:
+4. Check to make sure that it works:
 
    ```bash
    llama examples/hello.lla -o hello
@@ -65,16 +67,16 @@ make sure your current directory is inside your project folder, with llama, driv
 llama <input_file> [-o <output>]
 ```
 
-A program starting with `%app_bundle%` produces a double-clickable `.app` with no Terminal window.
+A program starting with `%app_bundle%` produces a double clickable `.app` with no Terminal window.
 You can also give it a custom icon with `%icon "icon.png"%`.
 
 ## The Language
 
 ```llama
-! Variables are typed by their value. The [Type] suffix picks the exact type
+! Variables are typed by their value. The [Type] picks the exact type
 count: 10[Int]
 ratio: 2.5[Double]
-buffer:   0[256]              ! 256 zero bytes
+buffer:   0[256]           ! 256 zero bytes
 text:  "Hello"             ! string / byte buffer (ASCII)
 
 ! Expressions evaluate strictly left to right (there is NO operator priority)
@@ -92,18 +94,20 @@ add_to(_target, amount):
 add_to(count, 5[Int])
 ```
 
-The full language can be found here: **[LANGUAGE.md](LANGUAGE.md)**. Sample programs are in **[examples/](examples/)**.
+Sample programs are in **[examples/](examples/)**.
+Tutorials on the language can be found on my YouTube channel: **[McFayden09](youtube.com/@McFayden09)**.
 
 ## Contents
 
 ```text
 llama                  the compiler
-runtime.a              runtime support linked into every program (memory manager, exit, etc.)
-drivers/               @-call drivers: built archives (.a) and manifests (.ma). Build your own drivers with `./compile_drivers.sh mydriver`
+runtime.a              runtime support put into every program (memory manager, exit, etc.)
+drivers/               @call drivers: built archives (.a) and manifests (.ma).
 library/               ready-made Llama scripts you can use (`insert "library/..."`)
 examples/              example programs
-LANGUAGE.md            language reference
 ```
+
+plus your own scripts and project files as you add to it.
 
 ## Licensing
 
