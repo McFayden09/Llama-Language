@@ -1,8 +1,7 @@
 zlib License (applies to the Llama runtime, drivers, library and examples)
 
-Files covered: runtime.m / runtime.a, everything in drivers/
-(sources, .a archives and .ma manifests), everything in library/,
-everything in examples/, and the documentation files (LANGUAGE.md).
+Files covered: runtime.a, everything in drivers/ (.a archives and .ma manifests),
+everything in library/, everything in examples/, and the documentation files.
 
 Copyright (c) 2026 McFayden09
 
