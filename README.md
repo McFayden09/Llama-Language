@@ -95,7 +95,7 @@ add_to(count, 5[Int])
 ```
 
 Sample programs are in **[examples/](examples/)**.
-Tutorials on the language can be found on my YouTube channel: **[McFayden09](youtube.com/@McFayden09)**.
+Tutorials on the language can be found on my YouTube channel: **[@McFayden09](https://www.youtube.com/@McFayden09)**.
 
 ## Contents
 
