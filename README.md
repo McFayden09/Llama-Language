@@ -46,18 +46,20 @@ Here is a demo program (Conway's Game of Life) created using this:
 
 1. Download the latest release from the **Releases** page and unzip it.
 
-3. MacOS quarantines downloaded executables so you will need to allow it once:
+2. MacOS quarantines downloaded executables so you will need to allow it once:
 
    ```bash
    xattr -d com.apple.quarantine llama
    ```
 
-4. Check to make sure that it works:
+3. Check to make sure that it works:
 
    ```bash
    llama examples/hello.lla -o hello
    ./hello
    ```
+   
+   (Note: If the compiler `llama` is not executable, try running `chmod +x llama`)
 
 ## How to use
 
