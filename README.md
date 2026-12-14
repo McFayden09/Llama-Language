@@ -39,7 +39,7 @@ Here is a demo program (Conway's Game of Life) created using this:
 
 ## Requirements
 
-- macOS on Apple Silicon
+- MacOS (Apple Silicon)
 - Xcode Command Line Tools: `xcode-select --install` (needs `clang` to assemble and link your programs)
 
 ## Installation
