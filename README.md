@@ -102,6 +102,7 @@ Tutorials on the language can be found on my YouTube channel: **[@McFayden09](ht
 ```text
 llama                  the compiler
 runtime.a              runtime support put into every program (memory manager, exit, etc.)
+llama.cotsyntax        syntax file for the CotEditor MacOS file and coding editor
 drivers/               @call drivers: built archives (.a) and manifests (.ma).
 library/               ready-made Llama scripts you can use (`insert "library/..."`)
 examples/              example programs

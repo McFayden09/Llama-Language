@@ -1,0 +1,14 @@
+{
+  "fileMap" : {
+    "extensions" : [
+      "lla"
+    ]
+  },
+  "kind" : "code",
+  "metadata" : {
+    "author" : "McFayden09",
+    "lastModified" : "13/12/2026",
+    "license" : "© 2026 McFayden09",
+    "version" : "1.0.0"
+  }
+}

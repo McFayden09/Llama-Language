@@ -1,0 +1,130 @@
+%app_bundle%
+
+@title("Game of life")
+
+insert "library/utils.lla"
+
+! Game board width and height
+w: 64[Int]
+h: 64[Int]
+
+canvas:0[w*h]
+
+check_cell(_alive, x, y):
+    x + w % w
+    y + h % h
+    address:(y * w) + x
+    _alive: canvas{address}
+    
+advance_cell(currentState, _nextState, x, y):
+    aliveNeighbours: 0[Int]
+    offset_x: -1[Int]
+    while offset_x <= 1:
+        offset_y: -1[Int]
+        while offset_y <= 1:
+            (offset_x ~= 0) || (offset_y ~= 0):
+                isAlive: 0[Byte]
+                check_cell(isAlive, x + offset_x, y + offset_y)
+                isAlive = 1:
+                    aliveNeighbours + 1
+            
+            offset_y + 1
+        offset_x + 1
+    
+    _nextState: 0[Byte]
+    
+    (currentState = 0) && (aliveNeighbours = 3):
+        _nextState: 1[Byte]
+        
+    (currentState = 1) && (aliveNeighbours < 2):
+        _nextState: 0[Byte]
+        
+    (currentState = 1) && ((aliveNeighbours = 2) || (aliveNeighbours = 3)):
+        _nextState: 1[Byte]
+        
+    (currentState = 1) && (aliveNeighbours > 3):
+        _nextState: 0[Byte]
+
+! Is game Simulating and window still open?
+isSimulating: 0[Byte]
+isActive: 1[Byte]
+
+! Mouse variables
+m_x: 256[Long]
+m_y: 256[Long]
+m_btn: 0[Short]
+last_m_btn: 0[Short]
+
+! Window / display variables
+win_w: w
+win_h: h
+win_state: 2[Int]
+
+! Keyboard variables
+key: 0[Byte]
+last_key: 0[Byte]
+
+@window(canvas, 768, 768, "bw")
+@window_config("nearest", "fixed")
+
+while isActive = 1:
+    @window_info(win_w, win_h, win_state)
+    @keyboard(key)
+    @mouse(m_x, m_y, m_btn)
+    
+    current_x: 0[Int]
+    
+    advanced_canvas: 0[w*h]
+    
+    isSimulating = 1:
+        while current_x < w:
+            current_y: 0[Int]
+            while current_y < h:
+                address: (current_y * w) + current_x
+                current_state: canvas{address}
+                next_state: 0[Byte]
+                
+                advance_cell(current_state, next_state, current_x, current_y)
+                advanced_canvas{address}: next_state
+                
+                current_y + 1
+            current_x + 1
+        canvas: advanced_canvas
+    
+    display_canvas: 0[w*h]
+    current_x: 0[Int]
+    
+    while current_x < w:
+        current_y: 0[Int]
+        while current_y < h:
+            address: (current_y * w) + current_x
+            display_canvas{address}: canvas{address} * 255
+            current_y + 1
+        current_x + 1
+    
+    ! 113 = q (ASCII)
+    (key = 113) && (key ~= last_key):
+        ! Inverts isSimulating
+        isSimulating: 1[Byte] - isSimulating
+    
+    (m_x ~= 0) && (m_y ~= 0):
+        scaled_mouse_x: m_x * w / win_w
+        scaled_mouse_y: m_y * h / win_h
+        address: (scaled_mouse_y * w) + scaled_mouse_x
+        
+        display_canvas{address}: 128[Byte]
+        
+        (m_btn = 1) && (m_btn ~= last_m_btn):
+            ! Inverts cell
+            canvas{address}: 1[Byte] - canvas{address}
+    
+    win_state = 0:
+        isActive: 0[Byte]
+    win_state = 2:
+        @window(display_canvas, w, h, "bw")
+    
+    last_key: key
+    last_m_btn: m_btn
+    @sleep(20)
+
+@exit(0)

@@ -1,0 +1,56 @@
+{
+  "attributes" : [
+    {
+      "begin" : "\\while",
+      "regularExpression" : true
+    }
+  ],
+  "commands" : [
+    {
+      "begin" : "\\@[a-zA-Z][a-zA-Z0-9-_]*",
+      "regularExpression" : true
+    },
+    {
+      "begin" : "\\insert",
+      "regularExpression" : true
+    }
+  ],
+  "numbers" : [
+    {
+      "begin" : "(?<![.\\w\\[])-?[0-9]+(\\.[0-9]+)?([eE][-+]?[0-9]+)?\\b(?!\\])",
+      "regularExpression" : true
+    },
+    {
+      "begin" : "(\\.[0-9]+)+",
+      "regularExpression" : true
+    }
+  ],
+  "strings" : [
+    {
+      "begin" : "\"",
+      "end" : "\""
+    }
+  ],
+  "types" : [
+    {
+      "begin" : "\\$",
+      "regularExpression" : true
+    }
+  ],
+  "values" : [
+    {
+      "begin" : "(?<=\\[)[^\\]]+(?=\\])",
+      "regularExpression" : true
+    }
+  ],
+  "variables" : [
+    {
+      "begin" : "(?<=^[ \\t]{0,100})[a-zA-Z_][\\w-]*(?=\\([^)\\r\\n]*\\):|\\{[^}\\r\\n]*\\}:|:)[\\(\\{]?",
+      "regularExpression" : true
+    },
+    {
+      "begin" : "(?<=^[ \\t]{0,100}[a-zA-Z_][\\w-]{0,99}\\([^)\\r\\n]{0,100})\\):|(?<=^[ \\t]{0,100}[a-zA-Z_][\\w-]{0,99}\\{[^}\\r\\n]{0,100})\\}:|(?<=^[ \\t]{0,100}[a-zA-Z_][\\w-]{0,99}):",
+      "regularExpression" : true
+    }
+  ]
+}
