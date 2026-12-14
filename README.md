@@ -34,7 +34,7 @@ Here is a demo program (Conway's Game of Life) created using this:
 - Functions with by value and by reference (`_param`) arguments
 - Thunks: variables with instructions / calculations on how to build them, only executed when needed
 - Double clickable `.app` bundles with a custom icon (`%app_bundle%`, `%icon "..."%`)
-- Plugin-style drivers, any C / Objective-C function named `rt_*` becomes an `@call(...)` that can be used in scripts (compile using `./compile-driver.sh mydriver` and put in `drivers/` folder)
+- Plugin style drivers (More may be coming in the future)
 - Premade drivers for windows, keyboard, mouse, audio, files, timing and command line arguments
 
 ## Requirements
@@ -105,9 +105,11 @@ Tutorials on the language can be found on my YouTube channel: **[@McFayden09](ht
 llama                  the compiler
 runtime.a              runtime support put into every program (memory manager, exit, etc.)
 llama.cotsyntax        syntax file for the CotEditor MacOS file and coding editor
+README.md              README file
 drivers/               @call drivers: built archives (.a) and manifests (.ma).
 library/               ready-made Llama scripts you can use (`insert "library/..."`)
 examples/              example programs
+licenses/              licenses
 ```
 
 plus your own scripts and project files as you add to it.
