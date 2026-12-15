@@ -129,3 +129,5 @@ Llama uses two licenses so that **everything you build with it is yours**:
 The runtime and drivers are linked into your programs, their permissive license means you can sell or distribute those programs without any obligation to this project.
 
 The compiler executable contains components of GraalVM Community Edition and OpenJDK (GPLv2 with the Classpath Exception). See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+Llama in banner photo credit: https://unsplash.com/photos/a-group-of-llamas-in-a-grassy-field-lSrklHUlyL0
