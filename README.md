@@ -59,7 +59,8 @@ MacOS users: download the **MacOS package**
    xattr -d com.apple.quarantine llama
 ```
 
-Or if you are on Windows, SmartScreen may warn about the unsigned compiler the first time so just press "Run anyway".
+Or if you are on Windows, SmartScreen may warn about the unsigned compiler or produced programs the first time so just press "Run anyway".
+You may need to add the compiler as an exception on your anti virus software if it blocked it, due to it containing embedded executables (The VMs).
 
 3. Check to make sure that it works:
 
