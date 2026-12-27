@@ -101,10 +101,6 @@ Icon conversion (.icns) needs macOS tools and is skipped with a warning.
 The execute bit also cannot be set from Windows, so to make it executable, from a Mac follow these steps:
 1. If it is an app (app_mode), run `chmod +x <name.app>/Contents/MacOS/<name>`.
 2. If it is not an app, run `chmod +x name`.
-
-On Windows `@keyboard` yields uppercase with Shift held (macOS
-  ignores modifiers); non-character keys (arrows, F-keys) produce no value on
-  either platform.
   
 Examples:
 
