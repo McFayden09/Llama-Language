@@ -1,11 +1,14 @@
 ![Llama Language Banner](banner.png)
 
 # Llama Language and Compiler
-Custom made language and compiler, originally created for Silicon Mac (But support for Intel Macs, Windows, and Linux may come at some point in the future).
 
-This is a small and low level language that compiles straight into native Apple Silicon (ARM64) machine code. It has **NO** garbage collector pauses, or any dependencies apart from MacOS itself.
+**Version 2.0.0**
 
-Bellow is an example snippet of code as a reference:
+Custom made language and compiler, now with support for MacOS and Windows. **Zero dependancies and single file executables!** The compiler produces custom bytecode and injects it into a small and lightweight VM for every app which allows it to run independently on any computer with the right operating system.
+
+Support for **macOS (Apple Silicon)** and **Windows (x86-64)**. The compiler has a copy of the full VM for each platform, allowing you to build applications for other platforms (e.g. On a Mac -> produce Windows exe, vice versa).
+
+Bellow is an example snippet of llama code as a reference:
 
 ```llama
 ! Hello World
@@ -30,64 +33,106 @@ Here is a demo program (Conway's Game of Life) created using this:
 
 ## Features
 
-- Compiles straight to ARM64 assembly and linked with `clang` (no interpreter)
-- Typed numerics (`Byte`, `Short`, `Int`, `Long`, `Float`, `Double`) and byte buffers / strings
-- Automatic memory management for buffers (references counted, no manual `free` needed)
-- Functions with by value and by reference (`_param`) arguments
-- Thunks: variables with instructions / calculations on how to build them, only executed when needed
-- Double clickable `.app` bundles with a custom icon (`%app_bundle%`, `%icon "..."%`)
-- Plugin style drivers (More may be coming in the future)
-- Premade drivers for windows, keyboard, mouse, audio, files, timing and command line arguments
+- Zero-dependency single-file executables, the compiled programs from Llama Compiler are standalone, so nothing else is needed. Share with your friends freely!
+- Typed numerics (`Byte`, `Short`, `Int`, `Long`, `Float`, `Double`) and byte buffers / strings.
+- Automatic memory management for buffers (references counted, no manual `free` needed).
+- Functions with by value and by reference (`_param`) arguments. So you can either pass a variable as a copy, or pass a reference to the original allowing a function to modify it directly. 
+- Thunks: variables with instructions / calculations on how to build them, only executed when needed.
+- Double-clickable `.app` bundles or Windows GUI apps with a custom icon (`--app_mode`, `--icon`).
+- Windows, keyboard, mouse, audio, files, timing and command-line-argument drivers built in.
+- Cross-platform building with `--platform macos` / `--platform windows` from either compiler, so you can still produce windows exes from a mac, or mac executables from windows. No platform boundaries!
 
 ## Requirements
 
-- MacOS (Apple Silicon)
-- Xcode Command Line Tools: `xcode-select --install` (needs `clang` to assemble and link your programs)
+- Either macOS (Apple Silicon) or Windows (x86_64, but Prism on ARM can translate, although it is not tested)
+
+Windows users: download the **Windows package**
+MacOS users: download the **MacOS package**
 
 ## Installation
 
 1. Download the latest release from the **Releases** page and unzip it.
 
-2. MacOS quarantines downloaded executables so you will need to allow it once:
+2. If you are on MacOS, it can quarantine downloaded executables so you might need to allow it once with this:
 
-   ```bash
+```bash
    xattr -d com.apple.quarantine llama
-   ```
+```
+
+Or if you are on Windows, SmartScreen may warn about the unsigned compiler the first time so just press "Run anyway".
 
 3. Check to make sure that it works:
 
-   ```bash
-   llama examples/hello.lla -o hello
+MacOS:
+```bash
+   ./llama examples/hello.lla hello
    ./hello
-   ```
-   
-   (Note: If the compiler `llama` is not executable, try running `chmod +x llama`)
+```
+Windows:
+```text
+   llama examples/hello.lla hello
+   hello.exe
+```
+
+(Note: If the compiler `llama` is not executable on MacOS, try running `chmod +x llama`)
 
 ## How to use
 
-make sure your current directory is inside your project folder, with llama, drivers / runtime and libraries.
+```text
+Usage: llama [input_file] [output] [options]
 
-```bash
-llama <input_file> [-o <output>]
+  output: single-file program (default is the inputs name)
+
+  options:
+    --platform [macos or windows]  target platform (default is this computer)
+    --app_mode                     On macOS wraps the program in a .app bundle
+                                   and on Windows builds a GUI-subsystem exe
+                                   (@print outputs suppressed)
+    --icon [path.png]              icon for the app
+    --version                      print the compiler version and exit
 ```
 
-A program starting with `%app_bundle%` produces a double clickable `.app` with no Terminal window.
-You can also give it a custom icon with `%icon "icon.png"%`.
+Without `--app_mode` the program keeps the terminal output and GUI
+`--app_mode` works on both platforms almost identically.
+Note: the input icon must be a square png 256px or smaller, and 8 bit color.
+
+If building a MacOS Application from Windows, note these limitations:
+Icon conversion (.icns) needs macOS tools and is skipped with a warning.
+The execute bit also cannot be set from Windows, so to make it executable, from a Mac follow these steps:
+1. If it is an app (app_mode), run `chmod +x <name.app>/Contents/MacOS/<name>`.
+2. If it is not an app, run `chmod +x name`.
+
+On Windows `@keyboard` yields uppercase with Shift held (macOS
+  ignores modifiers); non-character keys (arrows, F-keys) produce no value on
+  either platform.
+  
+Examples:
+
+```bash
+   ./llama my_game.lla my_game                              ! terminal output and window(s)
+   ./llama my_game.lla my_game --app_mode                   ! .app on macOS and no terminal on Windows (GUI only)
+   ./llama my_game.lla my_game --app_mode --icon logo.png   ! with an icon
+   ./llama my_game.lla my_game.exe --platform windows       ! Windows exe
+   ./llama my_game.lla my_game.exe --platform macos         ! MacOS executable
+```
+
+But default, platform is set to your current platform unless specified like what is shown above.
+On windows just use `llama my_game.lla ...` as is, don't use `./llama` (MacOS).
 
 ## The Language
 
 ```llama
-! Variables are typed by their value. The [Type] picks the exact type
+! Variables are typed by their value. The [Type] allows you to enter the type
 count: 10[Int]
 ratio: 2.5[Double]
 buffer:   0[256]           ! 256 zero bytes
 text:  "Hello"             ! string / byte buffer (ASCII)
 
-! Expressions evaluate strictly left to right (there is NO operator priority)
+! Expressions are calculated left to right (there is NO operator priority), so use brackets if needed
 total: count + 5 * 2 ! is the same as `total: (count + 5) * 2`
 count + 1                  ! a standalone expression changes its leftmost variable
 
-! Chained conditions must go in parentheses and blocks are indented
+! Chained conditions must go in brackets and blocks are indented
 (count > 5) && (total < 100):
     @print("big")
 
@@ -104,30 +149,32 @@ Tutorials on the language can be found on my YouTube channel: **[@McFayden09](ht
 ## Contents
 
 ```text
-llama                  the compiler
-runtime.a              runtime support put into every program (memory manager, exit, etc.)
-llama.cotsyntax        syntax file for the CotEditor MacOS file and coding editor
-README.md              README file
-drivers/               @call drivers: built archives (.a) and manifests (.ma).
-library/               ready-made Llama scripts you can use (`insert "library/..."`)
-examples/              example programs
-licenses/              licenses
+llama or llama.exe            the compiler                        
+MacOS Only: llama.cotsyntax   syntax file for the CotEditor MacOS file and coding editor
+
+library/                      ready-made Llama scripts and functions you can use (insert "library/...")
+examples/                     example programs
+README.md                     README file (the one you are currently reading)
+LICENSE                       the license / EULA file
+drivers.md                    list of all the @ drivers (inputs, outputs, use case)
 ```
 
 plus your own scripts and project files as you add to it.
 
 ## Licensing
 
-Llama uses two licenses so that **everything you build with it is yours**:
+Everything is in one license file here: [LICENSE](LICENSE)
+Everything you build with Llama is yours! No credit is needed, but I would be grateful if you did include.
 
 | What | License |
 |---|---|
-| The compiler (`llama`) | Free to use including commercially. It is not open source. See [LICENSE](LICENSE). |
-| Runtime, drivers, library, examples, docs | [zlib license](LICENSE-RUNTIME): use, modify and redistribute freely |
-| Programs you compile | They are **Yours!** No fee, attribution or restrictions from this project |
+| The compiler (`llama`) | Free to use including commercially. It is not open source. |
+| Runtime, drivers, VM, library, examples and the documentation | zlib license: use, modify and redistribute freely |
+| Programs you compile | Yours! Including the injected VM, runtime and driver code so there is no fee, attribution or restrictions required from this project |
 
-The runtime and drivers are linked into your programs, their permissive license means you can sell or distribute those programs without any obligation to this project.
+The runtime, drivers and VM are compiled into the programs the compiler outputs so that means their permissive license
+allows you to sell or distribute the outputted compiled programs without any restrictions from this project.
 
-The compiler executable contains components of GraalVM Community Edition and OpenJDK (GPLv2 with the Classpath Exception). See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+The compiler and the virtual machines have no third party code in them so they need nothing installed on the user's machine.
 
 Llama in banner photo credit: https://unsplash.com/photos/a-group-of-llamas-in-a-grassy-field-lSrklHUlyL0

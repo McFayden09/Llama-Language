@@ -1,8 +1,7 @@
-%app_bundle%
 
 @title("Game of life")
 
-insert "library/utils.lla"
+insert "../library/utils.lla"
 
 ! Game board width and height
 w: 64[Int]
