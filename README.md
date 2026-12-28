@@ -2,11 +2,11 @@
 
 # Llama Language and Compiler
 
-**Version 2.0.0**
+**Version 2.1.0**
 
 Custom made language and compiler, now with support for MacOS and Windows. **Zero dependancies and single file executables!** The compiler produces custom bytecode and injects it into a small and lightweight VM for every app which allows it to run independently on any computer with the right operating system.
 
-Support for **macOS (Apple Silicon)** and **Windows (x86-64)**. The compiler has a copy of the full VM for each platform, allowing you to build applications for other platforms (e.g. On a Mac -> produce Windows exe, vice versa).
+Support for **macOS (Silicon and Intel)** and **Windows (x86-64)**. The compiler has a copy of the full VM for each platform, allowing you to build applications for other platforms (e.g. On a Mac -> produce Windows exe, vice versa).
 
 Bellow is an example snippet of llama code as a reference:
 
@@ -44,10 +44,10 @@ Here is a demo program (Conway's Game of Life) created using this:
 
 ## Requirements
 
-- Either macOS (Apple Silicon) or Windows (x86_64, but Prism on ARM can translate, although it is not tested)
+- Either macOS (both Silicon or Intel, macOS 11 Big Sur or newer) or Windows (x86_64, but Prism on ARM can translate, although it is not tested)
 
 Windows users: download the **Windows package**
-MacOS users: download the **MacOS package**
+MacOS users: download the **MacOS package** (universal executable that can run on both Intel and Silicon)
 
 ## Installation
 

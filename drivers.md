@@ -33,6 +33,7 @@ non-character keys (arrows, F-keys) produce no value on either platform.
 | `@window(buf, w, h, fmt)` | str, int, int, str | | Create / refresh a window: pixel buffer `buf`, width, height, format (`"bw"` / `"rgb"` / `"rgba"`). |
 | `@window_info(w, h, st)` | | int, int, int | Window width, height and state (open / closed). |
 | `@window_config(interp, resizable)` | str, str | | Window interpolation (`"nearest"` / `"default"`) and resizability (`"resizable"` / `"fixed"`). |
+| `@exit(code)` | int | Exit and close the program with an exit code (exit code 0 is a normal close) |
 
 Outputs are filled in by the driver (like how a function changes a variable that is passed by reference, so you can pass an integer variable and the driver will override its result into it (e.g. `@arg_count(n)`).
 Inputs are passed in a similar way, but are not overrides, only ever read from.
