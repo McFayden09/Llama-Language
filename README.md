@@ -44,7 +44,7 @@ Here is a demo program (Conway's Game of Life) created using this:
 
 ## Requirements
 
-- Either MacOS (both Silicon or Intel, MacOS 11 Big Sur or newer) or Windows (x86_64, but Prism on ARM can translate, although it is not tested)
+- Either MacOS (both Silicon or Intel, MacOS 11 Big Sur or newer) or Windows (x86_64, Prism on ARM can translate and has been tested)
 
 Windows users: download the **Windows package**
 MacOS users: download the **MacOS package** (universal executable that can run on both Intel and Silicon)
