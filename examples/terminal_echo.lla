@@ -1,0 +1,10 @@
+char: 0[Byte]
+isActive: 1[Byte]
+while isActive = 1:
+    @keyboard(char)
+    if char ~= 0:
+        @print(char)
+        if char = "q":
+            isActive: 0[Byte]
+    @sleep(10)
+@exit(0)

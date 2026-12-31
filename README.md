@@ -2,7 +2,7 @@
 
 # Llama Language and Compiler
 
-**Version 2.1.0**
+**Version 2.2.0**
 
 Custom made language and compiler, now with support for MacOS and Windows. **Zero dependancies and single file executables!** The compiler produces custom bytecode and injects it into a small and lightweight VM for every app which allows it to run independently on any computer with the right operating system.
 
@@ -14,14 +14,13 @@ Bellow is an example snippet of llama code as a reference:
 ! Hello World
 name: "user"
 message: "Hello, " ++ name ++ "."
-@print(message)
+@print(message ++ "\n")
 
 ! Prints "counting..." three times.
-! Note that @print takes in a string / byte buffer in ASCII.
 ! To print a value, insert "library/utils.lla" and use its `int_to_str` function.
 i: 0
 while i < 3:
-    @print("counting...")
+    @print("counting...\n")
     i + 1
 ```
 
@@ -31,23 +30,24 @@ Here is a demo program (Conway's Game of Life) created using this:
 ![Game of Life](examples/game-of-life.gif)
 
 
-## Features
+## Features (some of them)
 
 - Zero-dependency single-file executables, the compiled programs from Llama Compiler are standalone, so nothing else is needed. Share with your friends freely!
 - Typed numerics (`Byte`, `Short`, `Int`, `Long`, `Float`, `Double`) and byte buffers / strings.
 - Automatic memory management for buffers (references counted, no manual `free` needed).
 - Functions with by value and by reference (`_param`) arguments. So you can either pass a variable as a copy, or pass a reference to the original allowing a function to modify it directly. 
 - Thunks: variables with instructions / calculations on how to build them, only executed when needed.
+- `if`, `else if`, `else` conditional blocks, `true` / `false` literals and fill-initialized buffers (`buf: 23[4]` = four bytes of 23).
+- GUI Window input with a key-code table the same on all platforms (`@key`) and terminal input (`@keyboard`).
 - Double-clickable `.app` bundles or Windows GUI apps with a custom icon (`--app_mode`, `--icon`).
 - Windows, keyboard, mouse, audio, files, timing and command-line-argument drivers built in.
 - Cross-platform building with `--platform macos` / `--platform windows` from either compiler, so you can still produce windows exes from a mac, or mac executables from windows. No platform boundaries!
 
 ## Requirements
 
-- Either MacOS (both Silicon or Intel, MacOS 11 Big Sur or newer) or Windows (x86_64, Prism on ARM can translate and has been tested)
+- Either MacOS (both Silicon or Intel, MacOS 11 Big Sur or newer) or Windows (x86_64, but Prism on ARM can translate, although it is not tested)
 
 Windows users: download the **Windows package**
-
 MacOS users: download the **MacOS package** (universal executable that can run on both Intel and Silicon)
 
 ## Installation
@@ -124,15 +124,19 @@ On windows just use `llama my_game.lla ...` as is, don't use `./llama` (MacOS).
 count: 10[Int]
 ratio: 2.5[Double]
 buffer:   0[256]           ! 256 zero bytes
+filled:   23[4]            ! 4 bytes, every byte = 23 (v2.2.0)
 text:  "Hello"             ! string / byte buffer (ASCII)
+flag:    true              ! true / false literals (v2.2.0)
 
 ! Expressions are calculated left to right (there is NO operator priority), so use brackets if needed
 total: count + 5 * 2 ! is the same as `total: (count + 5) * 2`
 count + 1                  ! a standalone expression changes its leftmost variable
 
-! Chained conditions must go in brackets and blocks are indented
-(count > 5) && (total < 100):
-    @print("big")
+! `if` and `else` chain. Chained conditions must go in brackets.
+if (count > 5) && (total < 100):
+    @print("big\n")
+else:
+    @print("small\n")
 
 ! Functions. A leading underscore (`_`) means "pass by reference"
 add_to(_target, amount):

@@ -1,7 +1,15 @@
 {
   "attributes" : [
     {
-      "begin" : "\\while",
+      "begin" : "\\belse\\b",
+      "regularExpression" : true
+    },
+    {
+      "begin" : "\\bif\\b",
+      "regularExpression" : true
+    },
+    {
+      "begin" : "\\bwhile\\b",
       "regularExpression" : true
     }
   ],
