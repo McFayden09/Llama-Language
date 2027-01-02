@@ -2,11 +2,11 @@
 
 # Llama Language and Compiler
 
-**Version 2.2.0**
+**Version 2.2.1**
 
 Custom made language and compiler, now with support for MacOS and Windows. **Zero dependancies and single file executables!** The compiler produces custom bytecode and injects it into a small and lightweight VM for every app which allows it to run independently on any computer with the right operating system.
 
-Support for **MacOS (Silicon and Intel)** and **Windows (x86-64)**. The compiler has a copy of the full VM for each platform, allowing you to build applications for other platforms (e.g. On a Mac -> produce Windows exe, vice versa).
+Support for **macOS (Silicon and Intel)** and **Windows (x86-64)**. The compiler has a copy of the full VM for each platform, allowing you to build applications for other platforms (e.g. On a Mac -> produce Windows exe, vice versa).
 
 Bellow is an example snippet of llama code as a reference:
 
