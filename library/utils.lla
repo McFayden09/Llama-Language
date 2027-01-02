@@ -1,32 +1,32 @@
 ! Converts an Integer (Short, Int, or Long) into a String
 int_to_str(num, _out):
-    n: num[Long]
-    is_neg: 0[Int]
+    local n: num[Long]
+    local is_neg: 0[Int]
 
     if n = 0:
         _out: "0"
     else:
         if n < 0:
-            is_neg: 1[Int]
-            n: 0[Long] - n
+            local is_neg: 1[Int]
+            local n: 0[Long] - n
 
-        res: ""
+        local res: ""
         while n > 0:
-            digit: (n % 10) + 48
-            ch: digit[Byte]
-            single: "" ++ ch
-            res: single ++ res
+            local digit: (n % 10) + 48
+            local ch: digit[Byte]
+            local single: "" ++ ch
+            local res: single ++ res
             n / 10
 
         if is_neg = 1:
-            res: "-" ++ res
+            local res: "-" ++ res
 
         _out: res
 
 ! Converts keycode into printable ASCII character if available, otherwise returns nothing ("")
 ! Letters are always lowercase
 key_to_char(code, _out):
-    ch: code[Byte]
+    local ch: code[Byte]
     if ch < 32 || ch > 126:
         _out: ""
     else:

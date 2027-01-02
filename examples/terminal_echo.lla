@@ -1,3 +1,4 @@
+! Prints character typed into terminal
 char: 0[Byte]
 isActive: 1[Byte]
 while isActive = 1:

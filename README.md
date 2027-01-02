@@ -34,6 +34,7 @@ Here is a demo program (Conway's Game of Life) created using this:
 
 - Zero-dependency single-file executables, the compiled programs from Llama Compiler are standalone, so nothing else is needed. Share with your friends freely!
 - Typed numerics (`Byte`, `Short`, `Int`, `Long`, `Float`, `Double`) and byte buffers / strings.
+- Local and global variable separation to prevent name clashes across many scripts
 - Automatic memory management for buffers (references counted, no manual `free` needed).
 - Functions with by value and by reference (`_param`) arguments. So you can either pass a variable as a copy, or pass a reference to the original allowing a function to modify it directly. 
 - Thunks: variables with instructions / calculations on how to build them, only executed when needed.
@@ -143,6 +144,11 @@ add_to(_target, amount):
     _target + amount
 
 add_to(count, 5[Int])
+
+! Inside functions, `name: value` modifies the named variable which includes global variables.
+! `local name: value` forces a body local variable to be created and at a file root it makes it private to that file (so inserting that script from another file will make those variables hidden)
+local my_local: 3[Int]
+! This is only available to this file, and no other scripts can interfere or clash with it. 
 ```
 
 Sample programs are in **[examples/](examples/)**.
